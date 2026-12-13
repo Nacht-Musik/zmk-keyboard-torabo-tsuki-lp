@@ -1,6 +1,7 @@
 #include "torabo_tsuki_lp.dtsi"
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
+#include <input/processors/runtime-input-processor.dtsi>
 
 // AML用の設定
 &zip_temp_layer {
@@ -13,12 +14,18 @@
 
 &pointing_listener {
     // AML無し設定
-    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
+    // mouse_runtime_input_processor: DYA Studio から速度・回転・軸反転・オートマウスレイヤー等を調整可能
+    input-processors = <
+        &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+        &mouse_runtime_input_processor
+    >;
 
     // AML有り設定  ($zip_temp_layer <layer_num> <timeout[ms]>)
+    // ※ DYA Studio の「オートマウスレイヤー」機能でも実行時に設定可能
     /*
     input-processors = <
         &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+        &mouse_runtime_input_processor
         &zip_temp_layer 1 1000
     >;
     */
