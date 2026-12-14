@@ -1,0 +1,4 @@
+# bmp_boost は ZMK 用に設計されたボードだが、ボード定義が ZMK_BOARD_COMPAT を宣言していない。
+# ZMK v0.4 の build-user-config.yml は未宣言のボードでビルドを失敗させるため、ここで宣言する。
+config ZMK_BOARD_COMPAT
+    default y if BOARD_BMP_BOOST
